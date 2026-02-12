@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LevelUpMe</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<nav>
+  <a href="/">Home</a>
+  <a href="/about">About</a>
+  <a href="/contact">Contact</a>
+  <a href="/api">API</a>
+</nav>
+
+<main class="container">
+  <header class="hero">
+    <h1>LevelUpMe</h1>
+    <p class="subtitle">Track goals like quests. Create, update, and complete them.</p>
+  </header>
+
+  <section class="card">
+    <h2 class="card-title">Goals Manager (Full CRUD)</h2>
+
+    <div id="message" class="message" style="display:none"></div>
+
+    <form id="goalForm" class="form-grid">
+      <input type="hidden" id="goalId" />
+
+      <label>
+        <span>Title</span>
+        <input id="title" name="title" required placeholder="e.g., 30 min cardio" />
+      </label>
+
+      <label>
+        <span>Category</span>
+        <input id="category" name="category" required placeholder="fitness / study / personal" />
+      </label>
+
+      <label>
+        <span>Status</span>
+        <select id="status" name="status">
+          <option value="active">active</option>
+          <option value="completed">completed</option>
+          <option value="paused">paused</option>
+        </select>
+      </label>
+
+      <label>
+        <span>Difficulty</span>
+        <select id="difficulty" name="difficulty">
+          <option value="easy">easy</option>
+          <option value="medium" selected>medium</option>
+          <option value="hard">hard</option>
+        </select>
+      </label>
+
+      <label>
+        <span>XP</span>
+        <input id="xp" name="xp" type="number" min="0" step="1" value="10" />
+      </label>
+
+      <div class="form-actions">
+        <button id="submitBtn" class="btn" type="submit">Add Goal</button>
+        <button id="cancelBtn" class="btn secondary" type="button" style="display:none">Cancel</button>
+      </div>
+    </form>
+
+    <div class="filters">
+      <label>
+        <span>Filter category</span>
+        <input id="filterCategory" placeholder="fitness" />
+      </label>
+
+      <label>
+        <span>Filter status</span>
+        <select id="filterStatus">
+          <option value="">all</option>
+          <option value="active">active</option>
+          <option value="completed">completed</option>
+          <option value="paused">paused</option>
+        </select>
+      </label>
+
+      <label>
+        <span>Search title</span>
+        <input id="search" placeholder="cardio" />
+      </label>
+    </div>
+
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Status</th>
+            <th>Difficulty</th>
+            <th>XP</th>
+            <th>Created</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="goalsTbody"></tbody>
+      </table>
+    </div>
+
+    <p class="hint">This UI uses fetch() to call the backend API. No Postman needed for defense.</p>
+  </section>
+</main>
+
+<script src="/goals-ui.js"></script>
+
+</body>
+</html>

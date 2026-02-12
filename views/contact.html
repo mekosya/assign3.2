@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Contact | LevelUpMe</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<nav>
+  <a href="/">Home</a>
+  <a href="/about">About</a>
+  <a href="/contact">Contact</a>
+</nav>
+
+<main>
+  <h1>Reflection</h1>
+  <p>
+    Share your thoughts, feedback, or reflections related to personal growth.
+  </p>
+
+  <form id="contactForm" action="/contact" method="POST">
+    <label>Name</label>
+    <input type="text" name="name" id="name">
+
+    <label>Email</label>
+    <input type="email" name="email" id="email">
+
+    <label>Message</label>
+    <textarea name="message" id="message"></textarea>
+
+    <p id="error"></p>
+
+    <button type="submit">Submit</button>
+  </form>
+</main>
+
+<script src="/contact.js"></script>
+</body>
+</html>
